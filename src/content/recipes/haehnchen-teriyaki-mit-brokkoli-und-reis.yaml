@@ -1,0 +1,34 @@
+title: Hähnchen Teriyaki mit Brokkoli und Reis
+description: Gebratenes Hähnchen in einer glänzenden süß-salzigen Teriyaki-Soße mit Ingwer und Knoblauch, dazu bissfester Brokkoli, Reis und gerösteter Sesam. Mit bereits mariniertem Hähnchen geht es besonders schnell.
+author: becci
+added: 2026-12-27
+trial: true
+yield: { amount: 4, unit: Portionen }
+time: { prep: 10, cook: 20 }
+tags: [abendessen, mittagessen, fleisch, asiatisch]
+
+ingredients:
+  - group: Für Hähnchen und Reis
+    items:
+      - { id: haehnchen, amount: 500, unit: g, name: Hähnchenbrust, note: "gern schon in Teriyaki-Marinade" }
+      - { id: reis, amount: 300, unit: g, name: Jasminreis }
+      - { id: brokkoli, amount: 1, name: Brokkoli, plural: Brokkoli, note: "groß, etwa 500 g" }
+      - { id: oel, amount: 2, unit: EL, name: Öl }
+      - { id: sesam, amount: 20, unit: g, name: Sesam }
+  - group: Für die Soße
+    items:
+      - { id: sojasauce, amount: 6, unit: EL, name: Sojasauce }
+      - { id: honig, amount: 3, unit: EL, name: Honig }
+      - { id: reisessig, amount: 1, unit: EL, name: Reisessig }
+      - { id: wasser, amount: 150, unit: ml, name: Wasser }
+      - { id: staerke, amount: 1, unit: EL, name: Speisestärke }
+      - { id: knoblauch, amount: 2, unit: Zehe, name: Knoblauch }
+      - { id: ingwer, amount: 1, unit: Stück, name: Ingwer, note: daumengroß }
+
+steps:
+  - "{reis} nach Packungsangabe kochen."
+  - "Für die Soße {knoblauch} und {ingwer} schälen und fein reiben. Mit {sojasauce}, {honig}, {reisessig}, {wasser} und {staerke} glatt rühren."
+  - "{sesam} in einer großen Pfanne ohne Fett 1–2 Minuten rösten und herausnehmen. {brokkoli} in kleine Röschen teilen, den Stiel schälen und in Scheiben schneiden. Mit einem Schluck Wasser in die Pfanne geben und zugedeckt 4–5 Minuten dünsten, bis er bissfest ist. Herausnehmen und die Pfanne trocken wischen."
+  - "{haehnchen} abtropfen lassen, falls es mariniert ist, und in mundgerechte Stücke schneiden. Die Marinade wegschütten. {oel} in der Pfanne erhitzen und das Hähnchen bei mittlerer bis starker Hitze 5–7 Minuten rundum goldbraun und durchbraten. Süße Marinade bräunt schnell, dann die Hitze etwas reduzieren."
+  - "Für die Kleine etwas Hähnchen, Brokkoli und Reis abnehmen und klein schneiden, die Soße ist recht salzig."
+  - "Die Soße noch einmal umrühren, zum Hähnchen gießen und 1–2 Minuten köcheln lassen, bis sie glänzt und andickt. Den Brokkoli unterheben, mit dem Reis anrichten und mit dem Sesam bestreuen."

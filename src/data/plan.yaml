@@ -10,40 +10,26 @@
 # A day without lunch and dinner is a free day.
 
 weeks:
-  - note: Das Dal vom letzten Mal, ein Kartoffelgratin, eine schnelle Couscous-Pfanne und eine cremige Lachs-Pasta mit Kirschtomaten; zum Schluss gibt es die Polenta mit Rosenkohl wieder.
+  - note: Zwischen den Jahren bleibt es einfach. Nach dem Silvestermenü gibt es Hähnchen Teriyaki, eine Gnocchi-Pfanne und einen Eintopf mit Würstchen.
     days:
-      - date: 2026-11-02
-        dinner: { recipe: mildes-linsen-moehren-dal-mit-reis }
-      - date: 2026-11-03
-        lunch: { leftovers: 2026-11-02 }
-        dinner: { recipe: kartoffelgratin-mit-veggie-cordon-bleu }
-      - date: 2026-11-04
-        lunch: { leftovers: 2026-11-03 }
+      - date: 2026-12-28
+        lunch: { text: "Reste: Butter Chicken" }
+        dinner: { text: "Linsensuppe" }
+      - date: 2026-12-29
+        lunch: { text: "Reste: Linsensuppe" }
+        dinner: { text: "Shakshuka" }
+      - date: 2026-12-30
+        lunch: { text: "Reste: Shakshuka" }
         dinner: { recipe: couscous-pfanne-mit-rinderhack-moehren-und-joghurt-dip }
-      - date: 2026-11-05
-        lunch: { leftovers: 2026-11-04 }
-        dinner: { recipe: cremige-lachs-pasta-mit-kirschtomaten-und-spinat }
-      - date: 2026-11-06
-        lunch: { text: "Brot mit Frischkäse, Möhrensticks und Apfel" }
-        dinner: { recipe: haehnchenschenkel-mit-rosenkohl-pfannensauce-und-parmesan-polenta }
-      - date: 2026-11-07
-      - date: 2026-11-08
-  - note: Ein Bohnen-Eintopf mit dem Grünkohl, eine klassische Moussaka, ein grünes Garnelen-Curry und eine schnelle Spätzle-Pfanne; am Freitag gehen wir essen.
-    days:
-      - date: 2026-11-09
-        lunch: { text: "Wrap mit Hummus, Möhren und Feldsalat" }
-        dinner: { recipe: weisse-bohnen-eintopf-mit-gruenkohl-und-bunten-moehren }
-      - date: 2026-11-10
-        lunch: { leftovers: 2026-11-09 }
-        dinner: { recipe: moussaka-mit-lammhack }
-      - date: 2026-11-11
-        lunch: { leftovers: 2026-11-10 }
-        dinner: { recipe: gruenes-garnelen-curry-mit-zucchini-und-limettenreis }
-      - date: 2026-11-12
-        lunch: { leftovers: 2026-11-11 }
-        dinner: { recipe: spaetzle-pfanne-mit-bacon-spinat-und-tomate }
-      - date: 2026-11-13
-        lunch: { leftovers: 2026-11-12 }
-        dinner: { text: "Essen gehen" }
-      - date: 2026-11-14
-      - date: 2026-11-15
+      - date: 2026-12-31
+        lunch: { leftovers: 2026-12-30 }
+        dinner: { text: "Silvestermenü" }
+      - date: 2027-01-01
+        lunch: { text: "Reste vom Silvestermenü" }
+        dinner: { recipe: haehnchen-teriyaki-mit-brokkoli-und-reis }
+      - date: 2027-01-02
+        lunch: { leftovers: 2027-01-01 }
+        dinner: { recipe: rosenkohl-gnocchi-pfanne-mit-salbei-und-feta }
+      - date: 2027-01-03
+        lunch: { leftovers: 2027-01-02 }
+        dinner: { recipe: kartoffel-suesskartoffel-eintopf-mit-wiener-wuerstchen }
