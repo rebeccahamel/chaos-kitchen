@@ -747,7 +747,8 @@ with cherry tomatoes); W44 dropped from the plan file.
 
 Week 2026-W53 planned on 2026-12-27 for 28 December – 3 January: couscous pan, gnocchi pan, a
 HelloFresh stew and a new chicken teriyaki (trial), around own meals and the New Year's Eve menu
-as text entries; W45 and W46 dropped from the plan file. The review of W46 is still open.
+as text entries; W45 and W46 dropped from the plan file. Week 2026-W46 reviewed
+the same day: bean stew, prawn curry and Spätzle pan kept, moussaka deleted (not worth the time).
 
 Next: check in the Bring! app that "Porree, 1 Stange" arrives as Porree with the specification
 "1 Stange", and that the notes arrive on the week list ("Feta, 300 g, 2 kleine Packungen").
