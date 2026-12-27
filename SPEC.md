@@ -563,6 +563,15 @@ planner/README.md. The planning happens in Claude Code sessions; the site only s
 - **Trial recipes:** new recipes of a week carry `trial: true` (§4.3) and stay off the overview
   until the owner keeps them (field removed) or drops them (file deleted).
 
+### 6.10 Single shopping lists (Bring!)
+
+Decided 2026-12-27. A shopping list for an occasion, without recipes behind it, is one page of
+its own under `src/pages/liste/`; the first is `/liste/silvestermenue/`. The ingredients are
+written in the page file. It carries the same JSON-LD as the hidden week pages (§6.9) plus a
+Bring! button like §6.8, shows the amounts as written (no scaling, no rounding), and is linked
+from nowhere: not on the overview, not in the weekly plan. Anyone with the address can open it,
+so it names no people and no health information (§9). Delete the file when it is no longer needed.
+
 ---
 
 ## 7. Build validation

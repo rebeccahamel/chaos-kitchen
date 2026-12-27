@@ -1,0 +1,156 @@
+---
+// Hand-written shopping list with a Bring! button (SPEC.md §6.10). Works like the hidden week
+// pages (woche/[week]/liste/[selection].astro): Bring! fetches this page and reads the JSON-LD.
+// The ingredients live here, not in a recipe, so the list stays out of the overview and the
+// weekly plan. Not linked anywhere; delete this file when the list is no longer needed.
+import Base from '../../layouts/Base.astro';
+import { loadLists } from '../../lib/lists.ts';
+import { weekListJsonLd } from '../../lib/shopping.ts';
+import { url } from '../../lib/site.ts';
+import type { Ingredient } from '../../lib/types.ts';
+
+// Units are written as they should appear (singular or plural); nothing is scaled on this page.
+const items: (Ingredient & { amount?: number })[] = [
+  { id: 'kartoffeln', amount: 750, unit: 'g', name: 'Kartoffeln', note: 'festkochend' },
+  { id: 'spitzkohl', amount: 1, name: 'Spitzkohl', note: 'ca. 600 g' },
+  { id: 'moehren', amount: 700, unit: 'g', name: 'Möhren' },
+  { id: 'kopfsalat', amount: 200, unit: 'g', name: 'Kopfsalat' },
+  { id: 'babyspinat', amount: 50, unit: 'g', name: 'Babyspinat' },
+  { id: 'rote-bete', amount: 2, unit: 'Knollen', name: 'Rote Bete', note: 'vakuumverpackt' },
+  { id: 'fenchel', amount: 1, unit: 'Knolle', name: 'Fenchel' },
+  { id: 'zitronen', amount: 3, name: 'Zitrone', plural: 'Zitronen', note: 'Bio' },
+  { id: 'knoblauch', amount: 1, unit: 'Knolle', name: 'Knoblauch' },
+  { id: 'petersilie', amount: 1, unit: 'Bund', name: 'Petersilie' },
+  { id: 'minze', amount: 1, unit: 'Bund', name: 'Minze' },
+  { id: 'dill', amount: 1, unit: 'Bund', name: 'Dill' },
+  { id: 'frischkaese', amount: 600, unit: 'g', name: 'Frischkäse', note: 'Doppelrahm' },
+  { id: 'sahne', amount: 250, unit: 'g', name: 'Sahne' },
+  { id: 'schmand', amount: 100, unit: 'g', name: 'Schmand' },
+  { id: 'joghurt', amount: 300, unit: 'g', name: 'Joghurt', note: 'griechisch' },
+  { id: 'gouda', amount: 225, unit: 'g', name: 'Gouda', note: 'jung' },
+  { id: 'parmesan', amount: 50, unit: 'g', name: 'Parmesan' },
+  { id: 'eier', amount: 10, name: 'Ei', plural: 'Eier' },
+  { id: 'butter', amount: 250, unit: 'g', name: 'Butter' },
+  { id: 'strudelteig', amount: 1, unit: 'Packung', name: 'Strudelteig', note: 'ca. 120 g' },
+  { id: 'lachs', amount: 400, unit: 'g', name: 'Lachs', note: 'TK' },
+  { id: 'kichererbsen', amount: 1, unit: 'Dose', name: 'Kichererbsen' },
+  { id: 'buchweizen', name: 'Buchweizenkörner' },
+  { id: 'miso', name: 'Miso', note: 'hell, ohne Alkohol' },
+  { id: 'tahini', name: 'Tahini' },
+  { id: 'preiselbeerkompott', amount: 100, unit: 'g', name: 'Preiselbeerkompott' },
+  { id: 'orangensaft', amount: 80, unit: 'ml', name: 'Orangensaft' },
+  { id: 'vanilleschote', amount: 1, name: 'Vanilleschote' },
+  { id: 'brot', amount: 1, name: 'Brot', note: 'abgepackt' },
+];
+
+const name = 'Silvestermenü';
+const description = 'Einkaufsliste für das Silvestermenü';
+const lists = loadLists();
+const pageUrl = new URL(url('liste/silvestermenue/'), Astro.site).href;
+const jsonLd = weekListJsonLd({ name, description, url: pageUrl }, [items], lists.units, lists.bring);
+const bringHref = `https://api.getbring.com/rest/bringrecipes/deeplink?source=web&url=${encodeURIComponent(pageUrl)}`;
+---
+
+<Base title={name} description={description} jsonLd={jsonLd}>
+  <article class="shopping-list">
+    <a class="back" href={url()}>‹ Zur Startseite</a>
+    <h1>{name}</h1>
+
+    <p class="bring">
+      <a class="bring-link" href={bringHref} rel="noopener noreferrer">Zutaten an Bring! senden</a>
+      <span class="note">öffnet die Einkaufslisten-App Bring!</span>
+    </p>
+
+    <h2>Zutaten</h2>
+    <ul class="ingredient-list">
+      {
+        items.map((item) => (
+          <li class="ingredient">
+            <span class="amount">{[item.amount, item.unit].filter(Boolean).join(' ')}</span>
+            <span class="name">
+              {(item.amount ?? 0) > 1 && item.plural ? item.plural : item.name}
+              {item.note && <span class="note">, {item.note}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .shopping-list {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .back {
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 36px);
+    color: var(--kuerbis);
+  }
+
+  h2 {
+    font-size: 22px;
+    color: var(--kuerbis);
+  }
+
+  .bring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 15px;
+  }
+
+  .bring-link {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--rost);
+    border-radius: 999px;
+    background: var(--papier);
+    color: var(--rost);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bring-link:hover {
+    background: var(--rost);
+    color: var(--papier);
+  }
+
+  .ingredient-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 16px;
+    list-style: none;
+    background: var(--papier);
+    border: 1px solid var(--karamell);
+    border-radius: var(--radius);
+  }
+
+  .ingredient {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .amount {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>
